@@ -4,57 +4,52 @@ export const profile = {
   location: 'Feira de Santana, BA · Remoto',
   email: 'kauarodrigues.fn@gmail.com',
   github: 'https://github.com/rodrigueskaua',
-  linkedin: 'https://www.linkedin.com/in/kau%C3%A3-rodrigues-7a0980213/'
+  linkedin: 'https://www.linkedin.com/in/kau%C3%A3-rodrigues-7a0980213/',
+  cv: 'cv/Kaua-Rodrigues-Desenvolvedor-Full-Stack.pdf'
 }
 
-export const tagline = 'Full Stack Developer com foco em back-end e automação de projetos com IA.'
-
-export const techIcons = [
-  { name: 'PHP', file: 'php' },
-  { name: 'Laravel', file: 'laravel' },
-  { name: 'Python', file: 'python' },
-  { name: 'Ruby', file: 'ruby' },
-  { name: 'Node.js', file: 'nodedotjs' },
-  { name: 'JavaScript', file: 'javascript' },
-  { name: 'TypeScript', file: 'typescript' },
-  { name: 'Vue.js', file: 'vuedotjs' },
-  { name: 'Nuxt', file: 'nuxt' },
-  { name: 'React', file: 'react' },
-  { name: 'Tailwind CSS', file: 'tailwindcss' },
-  { name: 'Electron', file: 'electron' },
-  { name: 'MySQL', file: 'mysql' },
-  { name: 'Docker', file: 'docker' },
-  { name: 'Cloudflare', file: 'cloudflare' },
-  { name: 'Git', file: 'git' }
-]
+export const tagline = 'Desenvolvedor Full Stack | PHP (Laravel), Python e Vue.js'
 
 export const summary = [
-  'Sou Full Stack Developer com foco em back-end e na automação de projetos com IA. Tenho experiência prática na construção de APIs e sistemas escaláveis com Node.js, Python e PHP, e no desenvolvimento de interfaces responsivas com Vue.js e React, sempre priorizando performance e experiência do usuário.',
-  'Atualmente, atuo como terceirizado na Affectum Grupo, onde automatizo processos contábeis e fiscais com integrações à SEFAZ e ao e-CAC. Como freelancer, desenvolvo plataformas de grande porte, como o ProExtend, usado por uma rede de 20 mil alunos e professores, e soluções com IA, como o Prova Inteligente.',
-  'Antes, pela BeHub, atuei como terceirizado na Gabster, onde fui responsável pela evolução de sistemas web em PHP e pela criação de plugins em Ruby integrados ao SketchUp, transformando processos complexos do setor moveleiro em fluxos automatizados, da customização 3D à geração de orçamentos e à integração com a produção. Esse trabalho me rendeu o reconhecimento de Destaque do Quarter no Q3 de 2025.',
-  'Ao longo da carreira, trabalhei com ERPs, plataformas de delivery, automações com IA, como chatbots de atendimento e relatórios em linguagem natural, e sistemas 3D com orçamentação em tempo real, sempre com foco em resolver o problema de negócio de ponta a ponta.'
+  'Desenvolvedor Full Stack com mais de 3 anos de experiência em aplicações web (PHP, Laravel, JavaScript, Vue.js) e automações em Python.',
+  'Hoje, como terceirizado na Affectum Grupo, desenvolvo integrações fiscais e automações. Como freelancer, fui responsável pelo backend do ProExtend e pelas integrações de IA do Prova Inteligente.'
 ]
 
-export const timeline = [
-  { label: '2026', text: 'Atuo como terceirizado na Affectum Grupo, com automação de processos fiscais e tributários.' },
-  { label: '2025', text: 'Atuo como terceirizado na Gabster, pela BeHub (Projectiva Holding), e entrego como freelancer o ProExtend, para a rede de unidades FTC, e o Prova Inteligente.' },
-  { label: '2024', text: 'Atuo no Prefiro Delivery, pela Lince Web, e começo a trabalhar em projetos como freelancer.' },
-  { label: '2023', text: 'Ingresso em Sistemas de Informação na UNEX e começo a estagiar na HubSys, no ERP da Egali Intercâmbio.' },
-  { label: '2022', text: 'Concluo o técnico em Desenvolvimento de Sistemas no SENAI e, com a minha equipe, fico em 1º lugar na competição de projetos, na entrega do TCC.' },
-  { label: '2021', text: 'Começo o técnico em Desenvolvimento de Sistemas no SENAI.' }
+export const highlights = [
+  {
+    figure: '400+',
+    label: 'clientes buscam notas fiscais todo mês',
+    context: 'Integrações com SEFAZ e e-CAC que desenvolvi na Affectum',
+    href: '#affectum',
+    action: 'Ver na experiência'
+  },
+  {
+    figure: '4.600+',
+    label: 'usuários em uma semana',
+    context: 'ProExtend, na UNEX/Rede FTC, onde fui responsável pelo backend',
+    href: '#proextend',
+    action: 'Ver o ProExtend'
+  },
+  {
+    figure: 'Destaque',
+    label: 'do Quarter no Q3 de 2025',
+    context: 'Contribuição em Projetos na Gabster',
+    href: '#gabster',
+    action: 'Ver fotos e publicação'
+  }
 ]
+
+export interface Mark {
+  src: string
+  initials: string
+  dark?: boolean
+}
 
 export interface Recognition {
   text: string
   link: string
   linkLabel: string
   images: { src: string; alt: string }[]
-}
-
-export interface Mark {
-  src: string
-  initials: string
-  dark?: boolean
 }
 
 export interface SubProject {
@@ -65,6 +60,7 @@ export interface SubProject {
   wide?: boolean
   xwide?: boolean
   text: string
+  bullets: string[]
   tags: string[]
 }
 
@@ -78,15 +74,28 @@ export interface Job {
   marks?: Mark[]
   role: string
   period: string
-  duration: string
   where: string
   type?: string
   projects: string[]
-  description: string
+  bullets: string[]
   subprojects?: SubProject[]
   highlight?: string
   recognition?: Recognition
   skills: string[]
+}
+
+export interface Project {
+  name: string
+  icon: string
+  kind: string
+  status: string
+  text: string
+  bullets: string[]
+  stack: string[]
+  links: { label: string; url: string }[]
+  images: { src: string; alt: string }[]
+  credit: string
+  tall?: boolean
 }
 
 export const jobs: Job[] = [
@@ -96,37 +105,43 @@ export const jobs: Job[] = [
     initials: 'AF',
     logo: 'logos/affectum.png',
     role: 'Desenvolvedor Full Stack',
-    period: '04/2026 – atual',
-    duration: '7 meses',
+    period: '04/2026 - atual',
     where: 'Remoto',
-    type: 'Terceirizado',
-    projects: ['Extratos fiscais e financeiros', 'Integração SEFAZ e e-CAC', 'MCP'],
-    description:
-      'Atuo no desenvolvimento de sistemas internos, integrações e automações que otimizam processos contábeis, fiscais e operacionais, com foco no setor tributário. Automatizei a geração e o download de extratos fiscais e financeiros, que antes exigiam dias de trabalho manual e hoje saem em poucos minutos, com até 5 anos de extratos baixados e organizados automaticamente. Integrei os sistemas à SEFAZ e ao e-CAC, usando certificados digitais, para consultar, capturar e distribuir NF-e, CT-e, MDF-e e NFS-e e baixar os XMLs de entrada e saída, eliminando atividades manuais. Por fim, criei integrações com MCP (Model Context Protocol) para facilitar a consulta de dados e a execução de operações nos sistemas internos.',
-    skills: ['PHP (Laravel)', 'Python', 'JavaScript', 'Vue.js', 'Nuxt', 'MySQL', 'APIs REST', 'Docker', 'Git', 'MCP', 'SEFAZ', 'e-CAC', 'Certificado digital']
+    type: 'Terceirizado (horista)',
+    projects: ['Integrações SEFAZ e e-CAC', 'Automação fiscal', 'MCP'],
+    bullets: [
+      'Desenvolvi integrações com SEFAZ e e-CAC, com certificados digitais, usadas por mais de 400 clientes para buscar mensalmente suas notas fiscais (NF-e, CT-e, MDF-e e NFS-e).',
+      'Desenvolvo sistemas internos para substituir sistemas de terceiros contratados, além de APIs, integrações e automações para processos contábeis, fiscais e operacionais.',
+      'Automatizei a geração e o download de até 5 anos de extratos fiscais e financeiros para o setor tributário, trocando dias de trabalho manual por poucos minutos.',
+      'Implementei o download e a distribuição automática de XMLs de documentos fiscais de entrada e saída.',
+      'Desenvolvi integrações com MCP para consultar dados e executar operações em sistemas internos.'
+    ],
+    skills: ['PHP (Laravel)', 'Python', 'JavaScript', 'Vue.js', 'Nuxt', 'MySQL', 'APIs REST', 'Docker', 'Git']
   },
   {
     id: 'freela',
-    company: 'Freelancer',
+    company: 'Projetos para clientes',
     initials: 'KR',
     logo: 'me.jpg',
     photo: true,
-    role: 'Desenvolvedor, automação e integração',
-    period: '09/2024 – atual',
-    duration: '2 anos e 3 meses',
+    role: 'Desenvolvedor Full Stack Freelancer',
+    period: '09/2024 - atual',
     where: 'Remoto',
     projects: ['ProExtend (rede FTC)', 'Prova Inteligente'],
-    description:
-      'Desenvolvo soluções web sob medida para clientes, fora do horário comercial, com foco em sistemas de gestão, automação de processos e APIs. Os projetos de maior destaque estão logo abaixo.',
+    bullets: [],
     subprojects: [
       {
         name: 'ProExtend',
         logo: 'logos/proextend-wordmark.png',
         initials: 'PE',
         xwide: true,
-        text:
-          'SaaS educacional criado para a UNEX/REDE FTC e usado em todas as unidades da rede, que reúne 20 mil alunos e professores. Nele, os alunos desenvolvem os projetos de extensão ao longo do semestre, e professores e gestores acompanham projetos, eventos e cursos. Como único desenvolvedor do backend, fui responsável pela arquitetura e pela organização do código, pela API que alimenta o front-end e pela API de integração, que recebe os dados da instituição. Também organizava as novas demandas, gerava os relatórios, cuidava do armazenamento de arquivos em bucket Cloudflare R2 e corrigia os erros que surgiam em produção.',
-        tags: ['Laravel', 'Arquitetura de backend', 'API para o front-end', 'API de integração', 'Cloudflare R2', 'Produção']
+        text: 'SaaS de extensão, eventos e cursos em todas as unidades da UNEX/Rede FTC (rede com 20 mil alunos e professores), com mais de 4.600 usuários e 11 mil acessos em uma semana.',
+        bullets: [
+          'Fui responsável pelo backend de toda a plataforma, em Laravel, incluindo a arquitetura e a organização do código.',
+          'Criei a API que alimenta o front-end e a API de integração, que recebe os dados da instituição.',
+          'Alinhei features em reuniões fora do horário comercial, desenvolvi as novas funcionalidades e atendi os chamados.'
+        ],
+        tags: ['Laravel', 'Arquitetura de backend', 'APIs', 'Cloudflare R2']
       },
       {
         name: 'Prova Inteligente',
@@ -134,12 +149,29 @@ export const jobs: Job[] = [
         initials: 'PI',
         dark: true,
         wide: true,
-        text:
-          'Plataforma para cursos pré-vestibulares que permite aplicar provas presenciais e online. Ela cobre todo o caminho da prova: a criação das avaliações, com questões geradas com apoio de LLMs ou cadastradas na plataforma, a impressão e a correção, com a leitura automática dos cartões-resposta por visão computacional. Fui responsável pelas integrações com IA, tanto pelas APIs de LLMs quanto pelo serviço de leitura de gabaritos.',
-        tags: ['LLMs', 'Visão computacional', 'Leitura de cartão-resposta', 'Provas online', 'APIs']
+        text: 'Plataforma de provas presenciais e online para cursos pré-vestibulares.',
+        bullets: [
+          'Integrei APIs de LLMs para apoiar a geração das questões das avaliações.',
+          'Desenvolvi em Python o serviço de leitura em lote de cartões-resposta impressos, que usa visão computacional para corrigir as provas automaticamente.',
+          'Implementei as tarefas do dia a dia e corrigi erros na plataforma.'
+        ],
+        tags: ['LLMs', 'Python', 'Visão computacional', 'Leitura em lote']
       }
     ],
-    skills: ['PHP (Laravel)', 'Node.js', 'Vue.js', 'Nuxt', 'React', 'Python', 'FastAPI', 'Flask', 'LLMs', 'Visão computacional', 'Cloudflare R2', 'APIs REST']
+    skills: [
+      'PHP (Laravel)',
+      'Node.js',
+      'Vue.js',
+      'Nuxt',
+      'React',
+      'Python',
+      'FastAPI',
+      'Flask',
+      'LLMs',
+      'Visão computacional',
+      'Cloudflare R2',
+      'APIs REST'
+    ]
   },
   {
     id: 'gabster',
@@ -149,59 +181,187 @@ export const jobs: Job[] = [
       { src: 'logos/projectiva.png', initials: 'BH' },
       { src: 'logos/gabster.png', initials: 'GB' }
     ],
-    role: 'Desenvolvedor Full Stack',
-    period: '02/2025 – 04/2026',
-    duration: '1 ano e 3 meses',
+    role: 'Desenvolvedor Full Stack Júnior',
+    period: '01/2025 - 04/2026',
     where: 'Remoto',
     type: 'Terceirizado, alocado na Gabster',
     projects: ['Portobello', 'G500', 'Sistema de recomendação com IA'],
-    description:
-      'Contratado pela BeHub, da Projectiva Holding, atuei como terceirizado na Gabster, ecossistema que conecta o design de ambientes 3D à produção industrial de móveis e é formado por uma plataforma web em PHP e um plugin para SketchUp em Ruby, em equipe ágil (Scrum). Meu trabalho levou o processo do setor moveleiro da customização 3D à geração de orçamentos e à integração com a produção. No projeto G500, criei a funcionalidade Lista de Peças, que permite alterar peças de projetos 3D finalizados e enviá-las direto para a produção, sem reabrir o projeto original. No plugin, implementei a especificação de furações e detalhes de usinagem no modelo 3D e a exportação para arquivos de produção CNC, reduzindo ajustes manuais na fábrica. Também contribuí com o projeto Portobello e com o sistema de recomendação com IA. Além disso, mantive sistemas legados da plataforma, incluindo o backend em Python/Django e o plugin Ruby para SketchUp, usados por clientes ativos.',
     highlight: 'Destaque do Quarter, Q3 2025',
+    bullets: [
+      'Desenvolvi recursos do ecossistema Gabster (plataforma web em PHP e plugin SketchUp em Ruby), que conecta o design 3D de ambientes à produção industrial de móveis.',
+      'Desenvolvi a funcionalidade Lista de Peças (Projeto G500): peças de projetos 3D finalizados passaram a ser alteradas direto, sem abrir o 3D e procurar cada uma, antes da produção.',
+      'Implementei no plugin Ruby para SketchUp a especificação de furações e usinagem com exportação para arquivos CNC, reduzindo ajustes manuais na fábrica.',
+      'Mantive o backend legado em Python (Django) e o plugin Ruby usados por clientes ativos.'
+    ],
     recognition: {
-      text: 'Reconhecido como Destaque do Quarter (Q3 2025) na categoria Contribuição em Projetos, pelos projetos Portobello e G500 e pelo sistema de recomendação com IA. Recebi o reconhecimento no evento All Hands da Projectiva Holding.',
+      text: 'Recebi o reconhecimento de Destaque do Quarter por Contribuição em Projetos, pelo trabalho em Portobello, G500 e no sistema de recomendação com IA, no evento All Hands da Projectiva Holding.',
       link: 'https://www.linkedin.com/feed/update/urn:li:activity:7377737689443340288/',
       linkLabel: 'Ver a publicação no LinkedIn',
       images: [
-        { src: 'projects/destaque/2.jpg', alt: 'Slide de Destaque Contribuição em Projetos com a foto de Kauã Rodrigues' },
+        {
+          src: 'projects/destaque/2.jpg',
+          alt: 'Slide de Destaque Contribuição em Projetos com a foto de Kauã Rodrigues'
+        },
         { src: 'projects/destaque/1.jpg', alt: 'Slide do Projeto Case IA com a equipe da Projectiva na Gabster' }
       ]
     },
-    skills: ['PHP (CodeIgniter)', 'Ruby', 'SketchUp API', 'Python (Django)', 'Node.js', 'Docker', 'CNC', 'IA', 'Scrum']
+    skills: ['PHP (CodeIgniter)', 'Ruby', 'Node.js', 'Python (Django)', 'Docker', 'Scrum']
   },
   {
     id: 'lince',
     company: 'Lince Web / Prefiro Delivery',
     initials: 'LW',
     logo: 'logos/prefiro.svg',
-    role: 'Desenvolvedor Full Stack',
-    period: '08/2024 – 11/2024',
-    duration: '4 meses',
+    role: 'Desenvolvedor Full Stack Júnior',
+    period: '08/2024 - 11/2024',
     where: 'Feira de Santana, BA',
     projects: ['Prefiro Delivery'],
-    description:
-      'Atuei em soluções para a plataforma Prefiro Delivery, com foco em automação e na comunicação entre estabelecimentos e clientes. Para agilizar o atendimento, desenvolvi e publiquei uma extensão de Chrome integrada ao WhatsApp Web, que mostra os dados e o histórico de pedidos do cliente dentro da conversa. Para recuperar carrinhos abandonados e incentivar novas compras, implementei notificações inteligentes baseadas no histórico de compras. Participei ainda de um gerador de relatórios com IA, que responde a perguntas em linguagem natural e entrega insights rápidos sobre o negócio, e ajustei soluções em Java para integrar impressoras e imprimir pedidos automaticamente nos computadores dos estabelecimentos.',
-    skills: ['Python', 'PHP (Laravel)', 'Java', 'Vue.js', 'Docker', 'Extensão de Chrome', 'WhatsApp Web', 'IA']
+    bullets: [
+      'Desenvolvi e publiquei uma extensão para Chrome integrada ao WhatsApp Web que exibe dados e histórico de pedidos para agilizar o atendimento.',
+      'Implementei notificações baseadas no histórico de compras para recuperar carrinhos abandonados.',
+      'Colaborei em um gerador de relatórios com IA em linguagem natural e em soluções Java de impressão automática de pedidos.'
+    ],
+    skills: ['Python', 'PHP (Laravel)', 'Java', 'Vue.js', 'Docker']
   },
   {
     id: 'hubsys',
     company: 'HubSys / Egali Intercâmbio',
     initials: 'HS',
     logo: 'logos/egali.png',
-    role: 'Estágio em Desenvolvimento de Software',
-    period: '08/2023 – 08/2024',
-    duration: '1 ano e 1 mês',
+    role: 'Estagiário de Desenvolvimento de Software',
+    period: '08/2023 - 08/2024',
     where: 'Remoto',
     type: 'Estágio',
     projects: ['ERP TM da Egali Intercâmbio'],
-    description:
-      'Desenvolvi funcionalidades para o ERP TM da Egali Intercâmbio, a maior agência de intercâmbio da América Latina, em equipe ágil (Scrum), com foco em otimizar processos e melhorar a experiência do usuário. Aprimorei o Gerador de Orçamentos 2.0, com descontos automáticos baseados na variação cambial, e implementei o X-Ray, que trouxe vistos, escolas e acomodações para dentro das propostas comerciais exibidas aos clientes. Também otimizei relatórios internos, com novas métricas e consultas SQL reestruturadas, ganhando performance e precisão nos dados.',
-    skills: ['PHP (MVC)', 'JavaScript (Ajax)', 'MySQL', 'SQL', 'Git', 'Scrum']
+    bullets: [
+      'Aprimorei o Gerador de Orçamentos 2.0 do ERP TM (Egali Intercâmbio) com descontos automáticos por variação cambial.',
+      'Implementei a funcionalidade X-Ray, que integra dados de vistos, escolas e acomodações às propostas comerciais.',
+      'Otimizei relatórios, adicionando métricas e reestruturando consultas SQL para melhorar desempenho e precisão.'
+    ],
+    skills: ['PHP (MVC)', 'JavaScript (Ajax)', 'MySQL', 'Git', 'Scrum']
+  }
+]
+
+export const projects: Project[] = [
+  {
+    name: 'Pixima',
+    icon: 'projects/pixima/icon.png',
+    tall: true,
+    kind: 'Extensão para Chrome, Edge, Brave e Firefox',
+    status: 'Publicada na Chrome Web Store',
+    text: 'Extensão de navegador criada para resolver a dificuldade de retirar fotos de algumas páginas para usar depois. Reúne todas as imagens do site num painel lateral, sem repetições, anúncios e rastreadores, e funciona sem conta e sem enviar imagens para servidor.',
+    bullets: [
+      'Desenvolvi a varredura da página, que encontra também fundos, SVGs, capas de vídeo e imagens carregadas depois e mantém só a melhor versão de cada uma.',
+      'Implementei filtros por tipo, tamanho, formato e orientação, seleção em intervalo com Shift e escolha de imagem direto na página.',
+      'Criei o download em ZIP com conversão para PNG, JPG ou WebP, ajuste de qualidade e padrão de nomes para os arquivos.',
+      'Adicionei temas claro, escuro e automático, além de um tour para o primeiro uso.'
+    ],
+    stack: ['WXT', 'Vue.js', 'TypeScript', 'Tailwind CSS', 'Vite', 'shadcn-vue', 'fflate'],
+    links: [
+      {
+        label: 'Chrome Web Store',
+        url: 'https://chromewebstore.google.com/detail/pixima/omdhkbejmhcaoofkpodmfhnajjafjpaf'
+      },
+      { label: 'Site', url: 'https://rodrigueskaua.github.io/pixima/' },
+      { label: 'Código', url: 'https://github.com/rodrigueskaua/pixima' }
+    ],
+    images: [
+      {
+        src: 'projects/pixima/apresentacao.gif',
+        alt: 'Demonstração de seleção, conversão para WebP e download em ZIP'
+      },
+      { src: 'projects/pixima/galeria.png', alt: 'Galeria com as imagens da página, no tema claro' },
+      { src: 'projects/pixima/selecao.png', alt: 'Imagens selecionadas e botão de baixar em ZIP' },
+      { src: 'projects/pixima/filtros.png', alt: 'Filtros por tamanho, formato, orientação e ordem' },
+      { src: 'projects/pixima/exportar.png', alt: 'Exportação com formato, qualidade e nome dos arquivos' },
+      { src: 'projects/pixima/galeria-escuro.png', alt: 'Galeria no tema escuro' }
+    ],
+    credit: 'Capturas feitas no artigo da Wikipédia sobre a Apollo 11, com imagens da NASA em domínio público e texto da Wikipédia sob licença CC BY-SA 4.0.'
+  },
+  {
+    name: 'WizardDocs',
+    icon: 'projects/wizarddocs/icon.png',
+    kind: 'Base de conhecimento em PDF para LLMs',
+    status: '',
+    text: 'Aplicação web que usa PDFs como base de conhecimento para LLMs (RAG). A cada pergunta, busca os trechos mais relevantes dos documentos e os envia à IA (OpenAI ou Google Gemini), que responde a partir deles e cita a página de origem.',
+    bullets: [
+      'Construí a indexação dos documentos, com extração do texto por página, divisão em trechos com sobreposição e armazenamento dos vetores no ChromaDB.',
+      'Implementei a busca semântica multilíngue com embeddings locais (sentence-transformers) ou pela API do Gemini.',
+      'Criei o chat com histórico, que reescreve a pergunta de acompanhamento antes da busca e não chama o LLM quando não há trecho relevante.',
+      'Desenvolvi a API REST em FastAPI, com upload que não reprocessa arquivos repetidos e documentação em Swagger.'
+    ],
+    stack: ['Python', 'FastAPI', 'ChromaDB', 'sentence-transformers', 'OpenAI', 'Gemini', 'Vue.js', 'MongoDB', 'Docker', 'pytest'],
+    links: [
+      { label: 'Código', url: 'https://github.com/rodrigueskaua/wizarddocs' }
+    ],
+    images: [
+      { src: 'projects/wizarddocs/chat-resposta.png', alt: 'Resposta com citação da página de origem' },
+      { src: 'projects/wizarddocs/upload.png', alt: 'Envio de PDF para indexação' }
+    ],
+    credit: 'Capturas com a Norma de Férias da Codevasf, documento público usado como exemplo.'
+  },
+  {
+    name: 'LocalPlay',
+    icon: 'projects/localplay/icon.png',
+    kind: 'Aplicativo desktop para macOS',
+    status: '',
+    text: 'Aplicativo para macOS criado para assistir a cursos e aulas gravadas no computador como nas plataformas de curso conhecidas. Dá para voltar de onde parou, seguir a sequência das aulas e acompanhar o progresso, tudo offline e salvo na própria máquina.',
+    bullets: [
+      'Desenvolvi a biblioteca de cursos a partir de uma ou mais pastas, com capas geradas dos próprios vídeos.',
+      'Implementei o progresso por aula, a retomada de onde parou, o avanço automático e a marcação de aulas concluídas.',
+      'Adicionei o controle de velocidade e o material de apoio junto da aula, com leitura de arquivos de texto na própria tela.',
+      'Publiquei os instaladores para Apple Silicon e Intel nos releases do GitHub.'
+    ],
+    stack: ['Electron', 'Nuxt', 'Vue.js', 'Fastify', 'SQLite', 'Drizzle ORM', 'Tailwind CSS'],
+    links: [
+      { label: 'Download', url: 'https://github.com/rodrigueskaua/localplay-desktop/releases/latest' },
+      { label: 'Código', url: 'https://github.com/rodrigueskaua/localplay-desktop' }
+    ],
+    images: [
+      {
+        src: 'projects/localplay/apresentacao.gif',
+        alt: 'Demonstração da biblioteca, do player com material de apoio e das preferências'
+      },
+      { src: 'projects/localplay/biblioteca.png', alt: 'Biblioteca de cursos' },
+      { src: 'projects/localplay/curso.png', alt: 'Tela de um curso' }
+    ],
+    credit: ''
+  }
+]
+
+export const skills = [
+  {
+    group: 'Linguagens',
+    items: ['PHP', 'Python', 'JavaScript', 'Ruby', 'Java', 'SQL']
+  },
+  {
+    group: 'Frameworks',
+    items: ['Laravel', 'CodeIgniter', 'Django', 'FastAPI', 'Flask', 'Node.js', 'Vue.js', 'Nuxt', 'React']
+  },
+  {
+    group: 'Dados, ferramentas e práticas',
+    items: ['MySQL', 'APIs REST', 'Docker', 'Cloudflare R2', 'Git', 'Scrum']
+  },
+  {
+    group: 'Integrações, automação e IA',
+    items: [
+      'Integração de sistemas',
+      'Automação de processos',
+      'Integração com LLMs',
+      'MCP (Model Context Protocol)',
+      'Visão computacional'
+    ]
+  },
+  {
+    group: 'Integrações fiscais',
+    items: ['SEFAZ', 'e-CAC', 'Certificado digital', 'Documentos fiscais eletrônicos (NF-e, CT-e, MDF-e, NFS-e)']
   }
 ]
 
 export const education = [
-  { school: 'Infnet', initials: 'IN', logo: 'logos/infnet.png', course: 'Análise e Desenvolvimento de Sistemas', period: '02/2025 – 12/2027' },
-  { school: 'UNEX', initials: 'UN', logo: 'logos/unex.svg', course: 'Bacharelado em Sistemas de Informação (transferido)', period: '03/2023' },
-  { school: 'SENAI', initials: 'SE', logo: 'logos/senai.png', course: 'Técnico em Desenvolvimento de Sistemas', period: '07/2021 – 12/2022' }
+  { school: 'Infnet', initials: 'IN', logo: 'logos/infnet.png', course: 'Análise e Desenvolvimento de Sistemas', period: '02/2025 - 12/2027 (previsão)' },
+  { school: 'UNEX', initials: 'UN', logo: 'logos/unex.svg', course: 'Sistemas de Informação (transferido)', period: '03/2023 - 11/2024' },
+  { school: 'SENAI', initials: 'SE', logo: 'logos/senai.png', course: 'Técnico em Desenvolvimento de Sistemas', period: '08/2021 - 12/2022' }
 ]
+
+export const languages = ['Inglês técnico para leitura de documentações']
