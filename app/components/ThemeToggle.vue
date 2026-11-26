@@ -21,15 +21,25 @@ onMounted(() => {
   } catch {}
 })
 
-const options: { id: Mode; label: string }[] = [
-  { id: 'auto', label: 'Auto' },
-  { id: 'light', label: 'Claro' },
-  { id: 'dark', label: 'Escuro' }
+const options: { id: Mode; label: string; icon: 'monitor' | 'sol' | 'lua' }[] = [
+  { id: 'auto', label: 'Automático', icon: 'monitor' },
+  { id: 'light', label: 'Claro', icon: 'sol' },
+  { id: 'dark', label: 'Escuro', icon: 'lua' }
 ]
 </script>
 
 <template>
   <div class="theme" role="group" aria-label="Tema">
-    <button v-for="o in options" :key="o.id" :aria-pressed="mode === o.id" @click="apply(o.id)">{{ o.label }}</button>
+    <button
+      v-for="o in options"
+      :key="o.id"
+      type="button"
+      :aria-pressed="mode === o.id"
+      :aria-label="`Tema ${o.label.toLowerCase()}`"
+      :title="o.label"
+      @click="apply(o.id)"
+    >
+      <Icone :name="o.icon" />
+    </button>
   </div>
 </template>

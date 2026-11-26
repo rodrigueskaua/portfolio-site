@@ -3,8 +3,9 @@ import { profile } from '~/data/content'
 
 const sections = [
   { id: 'resumo', label: 'Sobre' },
-  { id: 'timeline', label: 'Linha do tempo' },
   { id: 'experiencia', label: 'Experiência' },
+  { id: 'projetos', label: 'Projetos' },
+  { id: 'habilidades', label: 'Habilidades' },
   { id: 'formacao', label: 'Formação' },
   { id: 'contato', label: 'Contato' }
 ]
@@ -79,11 +80,14 @@ onBeforeUnmount(() => {
         >{{ s.label }}</a>
       </nav>
       <div class="side-foot">
-        <ThemeToggle />
-        <div class="social">
-          <a :href="profile.github">GitHub</a>
-          <a :href="profile.linkedin">LinkedIn</a>
-          <a :href="`mailto:${profile.email}`">E-mail</a>
+        <ul class="social">
+          <li><a :href="profile.github" target="_blank" rel="noopener"><Icone name="github" />GitHub</a></li>
+          <li><a :href="profile.linkedin" target="_blank" rel="noopener"><Icone name="linkedin" />LinkedIn</a></li>
+          <li><a :href="`mailto:${profile.email}`"><Icone name="mail" />E-mail</a></li>
+        </ul>
+        <div class="theme-row">
+          <span>Tema</span>
+          <ThemeToggle />
         </div>
       </div>
     </aside>
@@ -93,6 +97,7 @@ onBeforeUnmount(() => {
         <a href="#resumo" class="name">Kauã Rodrigues</a>
         <nav>
           <a href="#experiencia">Experiência</a>
+          <a href="#projetos">Projetos</a>
           <a :href="profile.linkedin">LinkedIn</a>
         </nav>
       </div>
