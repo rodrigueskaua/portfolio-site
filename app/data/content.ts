@@ -122,8 +122,7 @@ export const jobs: Job[] = [
     id: 'freela',
     company: 'Projetos para clientes',
     initials: 'KR',
-    logo: 'me.jpg',
-    photo: true,
+    logo: 'logos/freelancer.svg',
     role: 'Desenvolvedor Full Stack Freelancer',
     period: '09/2024 - atual',
     where: 'Remoto',
@@ -355,6 +354,10 @@ export const skills = [
   {
     group: 'Integrações fiscais',
     items: ['SEFAZ', 'e-CAC', 'Certificado digital', 'Documentos fiscais eletrônicos (NF-e, CT-e, MDF-e, NFS-e)']
+  },
+  {
+    group: 'Idiomas',
+    items: ['Inglês técnico para leitura de documentações']
   }
 ]
 
@@ -363,5 +366,3 @@ export const education = [
   { school: 'UNEX', initials: 'UN', logo: 'logos/unex.svg', course: 'Sistemas de Informação (transferido)', period: '03/2023 - 11/2024' },
   { school: 'SENAI', initials: 'SE', logo: 'logos/senai.png', course: 'Técnico em Desenvolvimento de Sistemas', period: '08/2021 - 12/2022' }
 ]
-
-export const languages = ['Inglês técnico para leitura de documentações']

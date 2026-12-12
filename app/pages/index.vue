@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { education, highlights, jobs, languages, profile, projects, skills, summary, tagline } from '~/data/content'
+import { education, highlights, jobs, profile, projects, skills, summary, tagline } from '~/data/content'
 
 const asset = useAsset()
 const { cvUrl } = useRuntimeConfig().public
@@ -127,7 +127,6 @@ const cvLink = cvUrl
           </header>
         </div>
       </article>
-      <p v-for="l in languages" :key="l" class="role-line language">{{ l }}</p>
     </section>
 
     <section id="contato" class="sec">
